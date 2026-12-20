@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <noscript><style>#loading { display: none; }</style></noscript>
+  <title>冬夜小木屋 · Blender 3D 圣诞庭院</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="stage" aria-label="冬夜小木屋 3D 圣诞庭院">
+    <canvas id="scene" tabindex="-1" aria-label="可拖动旋转的 Blender 3D 圣诞庭院场景"></canvas>
+
+    <div class="scene-controls" hidden>
+      <button id="wish-sky" class="icon-button" type="button" aria-label="许愿流星与圣诞老人" title="召唤流星 & 圣诞老人">
+        <span aria-hidden="true">★</span>
+      </button>
+      <button id="toggle-camera" class="icon-button" type="button" aria-label="切换视角" title="切换全景 / 近景">
+        <span aria-hidden="true">⌂</span>
+      </button>
+      <button id="reset-view" class="icon-button" type="button" aria-label="重置视角" title="重置视角">
+        <span aria-hidden="true">↺</span>
+      </button>
+      <button id="mute" class="icon-button" type="button" aria-label="静音" aria-pressed="false" title="静音" hidden>
+        <span aria-hidden="true">♪</span>
+      </button>
+    </div>
+
+    <div class="feedback">
+      <div id="mode-toast" role="status" aria-live="polite" hidden></div>
+      <p id="swipe-hint" hidden>↔ 拖动旋转 · 滚轮/双指缩放 · 轻点铃铛 / 袜子 / 礼盒 / 小木屋 / 雪人</p>
+    </div>
+
+    <dialog id="gift-card" aria-labelledby="gift-title" aria-describedby="gift-blessing">
+      <h2 id="gift-title">圣诞快乐</h2>
+      <p id="gift-blessing"></p>
+      <button id="close-gift" type="button" autofocus>合上礼盒</button>
+    </dialog>
+
+    <div id="loading" role="status" aria-live="polite">
+      <p id="loading-text">正在加载 Blender 圣诞庭院…</p>
+      <div class="progress-track" aria-hidden="true">
+        <div id="loading-bar" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <section id="fallback" class="notice" aria-labelledby="fallback-title" hidden>
+      <h1 id="fallback-title" tabindex="-1">暂时无法显示场景</h1>
+      <p id="fallback-detail">请检查网络连接，然后重新加载。</p>
+      <a href="./">重新加载</a>
+    </section>
+
+    <noscript>
+      <p class="notice">请启用 JavaScript 后重新加载页面。</p>
+    </noscript>
+  </main>
+
+  <script type="module">
+    import('./main.js').catch(() => {
+      document.querySelector('#loading').hidden = true;
+      document.querySelector('#fallback').hidden = false;
+      document.querySelector('#fallback-title').focus();
+    });
+  </script>
+</body>
+</html>
